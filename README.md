@@ -4,22 +4,6 @@ IT 110 – Web System | BSIT | First Semester, SY 2026–2027
 
 OrgTrack is a Laravel information system for registering school organization members, managing events, and recording participation. It uses Laravel Breeze authentication, Eloquent, server-side validation, Blade templates, and Chart.js.
 
-## Group information (complete before submission)
-
-- Section: [Your section]
-- Member 1 / Group leader: [Full name]
-- Member 2: [Full name]
-- GitHub repository: [Your actual repository URL]
-
-The instructor's PDF specifies a minimum of three members and requires Members 1–3 to handle the core modules. This two-student allocation is provisional until the instructor approves the exception; it covers all three functional areas.
-
-| Member | Module | Proposed branch |
-|---|---|---|
-| Member 1 | Authentication, dashboard, integration and member management | `dev-member1-Surname` |
-| Member 2 | Events and attendance (transaction module) | `dev-member2-Surname` |
-
-If the instructor requires three members, assign the leader authentication/dashboard, Member 2 member management, and Member 3 events/attendance.
-
 ## Features
 
 - Breeze login and registration. New registrations become Staff.
@@ -97,36 +81,7 @@ The following images were captured from the running Laravel application with see
 
 Additional forms, detail views, validation and role examples are in `docs/screenshots`.
 
-## Code map for defense
 
-| Layer | File locations | Explanation |
-|---|---|---|
-| Migration | `database/migrations/` | Defines tables, columns, foreign keys, unique constraints |
-| Model | `app/Models/Member.php`, `Event.php`, `Attendance.php`, `User.php` | Eloquent models and relationships |
-| Controller | `app/Http/Controllers/` | Reads requests, validates input, performs Eloquent CRUD, returns views |
-| Blade | `resources/views/` | Renders forms, tables, dashboard, validation, and feedback |
-| Routes | `routes/web.php`, `routes/auth.php` | Maps web requests to controller methods, protects system pages |
-| Seeder | `database/seeders/DatabaseSeeder.php` | Generates demo records and accounts |
-| JS/CSS | `resources/js/app.js`, `resources/css/app.css` | Chart, search, confirmation dialog, shared visual design |
-| Tests | `tests/Feature/OrgTrackTest.php` | Validates security, CRUD, relationships, seed counts |
-
-Run `php artisan test` after installing dependencies, setting the application key and compiling frontend assets. The provided project was verified locally with 31 passing tests and 130 assertions.
-
-## GitHub workflow required by the PDF
-
-Use repository name `Final-Lara-Proj-Section-Surname1-Surname2-Surname3` (ask the instructor how to adapt it for the approved two-member group).
-
-1. Group leader creates the repository and initial project branch; use the real surnames.
-2. Each member creates their own work branch, completes and understands their assigned code, and makes at least 10 meaningful commits relating to real changes.
-3. Push your branch. Create a pull request to `main`, review changes with the leader, then merge through the PR. Do not push module work directly to main.
-4. Fill in the repository URL, member names, section and actual branch names here and in your final documentation.
-5. Keep your actual commit/PR history. No GitHub repository, fabricated commits, or pull requests are included in this source package.
-
-## Suggested 10-minute defense
-
-First 5 minutes: Log in as Admin, review dashboard counts and chart, add a member, create an event, record/edit attendance, and show both detail pages. Log out and sign in as Staff to show that Delete is unavailable.
-
-Next 5 minutes: Explain MVC, validation, relationships, role checks, Seeder and Chart.js. Each student explains their assigned files and demonstrates a small code change. Show actual GitHub branches, commits and PRs.
 
 ## References
 
