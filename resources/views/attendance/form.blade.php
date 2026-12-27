@@ -1,0 +1,11 @@
+@extends('layouts.shell')
+@section('title',$attendance->exists?'Edit attendance':'Record attendance')
+@section('content')
+<div class="page-heading"><div><a class="text-action" href="{{ route('attendance.index') }}">← Back to attendance</a><h1 class="mt-3">{{ $attendance->exists?'Edit attendance':'Record attendance' }}</h1><p>Select a member and event, then record their attendance status.</p></div></div>
+<section class="panel form-panel"><form method="POST" action="{{ $attendance->exists?route('attendance.update',$attendance):route('attendance.store') }}">@csrf @if($attendance->exists)@method('PUT')@endif
+<div class="form-grid"><div class="field"><label for="member_id">Member</label><select id="member_id" name="member_id" required><option value="">Select a member</option>@foreach($members as $member)<option value="{{ $member->id }}" @selected(old('member_id',$attendance->member_id)==$member->id)>{{ $member->name }} — {{ $member->student_id }}</option>@endforeach</select>@include('partials.field-error',['field'=>'member_id'])</div>
+<div class="field"><label for="event_id">Event</label><select id="event_id" name="event_id" required><option value="">Select an event</option>@foreach($events as $event)<option value="{{ $event->id }}" @selected(old('event_id',$attendance->event_id)==$event->id)>{{ $event->title }} ({{ $event->event_date->format('M j') }})</option>@endforeach</select>@include('partials.field-error',['field'=>'event_id'])</div>
+<div class="field wide"><label for="status">Attendance status</label><select id="status" name="status">@foreach(['Present','Absent','Late','Excused'] as $status)<option @selected(old('status',$attendance->status ?? 'Present')===$status)>{{ $status }}</option>@endforeach</select>@include('partials.field-error',['field'=>'status'])</div>
+<div class="field wide"><label for="remarks">Remarks (optional)</label><textarea id="remarks" name="remarks" maxlength="255" placeholder="Add a note about participation">{{ old('remarks',$attendance->remarks) }}</textarea>@include('partials.field-error',['field'=>'remarks'])</div>
+</div><div class="form-actions"><a class="btn secondary" href="{{ route('attendance.index') }}">Cancel</a><button type="submit" class="btn primary">{{ $attendance->exists?'Save changes':'Record attendance' }}</button></div></form></section>
+@endsection

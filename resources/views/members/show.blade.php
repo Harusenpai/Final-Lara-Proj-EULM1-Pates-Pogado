@@ -1,0 +1,7 @@
+@extends('layouts.shell')
+@section('title','Member details')
+@section('content')
+<div class="page-heading"><div><a class="text-action" href="{{ route('members.index') }}">← Back to members</a><h1 class="mt-3">{{ $member->name }}</h1><p>Member profile and participation history.</p></div><a class="btn primary" href="{{ route('members.edit',$member) }}">Edit member</a></div>
+<section class="panel"><div class="panel-heading"><h2>Member information</h2>@include('partials.status',['status'=>$member->status])</div><dl class="detail-grid"><div><dt>Student ID</dt><dd>{{ $member->student_id }}</dd></div><div><dt>Full name</dt><dd>{{ $member->name }}</dd></div><div><dt>Email</dt><dd>{{ $member->email }}</dd></div><div><dt>Course</dt><dd>{{ $member->course }}</dd></div><div><dt>Year level</dt><dd>Year {{ $member->year_level }}</dd></div><div><dt>Attendance records</dt><dd>{{ $member->attendances->count() }}</dd></div></dl></section>
+<section class="panel"><div class="panel-heading"><h2>Participation history</h2></div><div class="table-scroll"><table><thead><tr><th>Event</th><th>Date</th><th>Status</th><th>Details</th></tr></thead><tbody>@forelse($member->attendances as $record)<tr><td>{{ $record->event->title }}</td><td>{{ $record->event->event_date->format('M j, Y') }}</td><td>@include('partials.status',['status'=>$record->status])</td><td><a class="text-action" href="{{ route('attendance.show',$record) }}">View</a></td></tr>@empty<tr><td colspan="4" class="empty">No attendance records yet.</td></tr>@endforelse</tbody></table></div></section>
+@endsection
